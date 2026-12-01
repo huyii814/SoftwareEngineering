@@ -124,6 +124,17 @@ mvn spring-boot:run    # 访问 http://localhost:8080
 
 完整建表语句见 `backend/src/main/resources/schema.sql`。
 
+## 文档与测试数据
+
+- `docs/项目测试方案.md`：测试环境、数据集说明、52 条测试用例、SQL 一致性核对语句
+- `docs/test-data.sql`：测试数据集（10 台检测仪表、3 名检测员、90 条检测实验及对应报告），导入后共 13 台设备 / 5 名检测员 / 98 条实验
+
+导入方式：
+
+```bash
+mysql -u root -p --default-character-set=utf8mb4 calibration < docs/test-data.sql
+```
+
 ## 提交信息规范
 
 - `feat: 新增xx功能` / `fix: 修复xxbug` / `docs: 补充文档`
