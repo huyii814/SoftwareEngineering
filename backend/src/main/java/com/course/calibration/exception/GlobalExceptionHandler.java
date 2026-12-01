@@ -8,6 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
  * 全局异常处理器，统一将异常转换为 {@link Result} 响应。
@@ -26,6 +27,16 @@ public class GlobalExceptionHandler {
         FieldError fieldError = e.getBindingResult().getFieldError();
         String msg = fieldError == null ? "参数校验失败" : fieldError.getDefaultMessage();
         return Result.error(400, msg);
+    }
+
+    /**
+     * 静态资源或接口路径不存在时返回 404，不打印异常堆栈。
+     */
+    @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Result<Void> handleNotFound(NoResourceFoundException e) {
+        log.warn("请求资源不存在：{}", e.getResourcePath());
+        return Result.error(404, "请求的资源不存在");
     }
 
     @ExceptionHandler(Exception.class)
