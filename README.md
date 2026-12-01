@@ -29,17 +29,24 @@ frontend/   Vue3 前端（Vite）
 
 ### 后端
 
-后端默认使用 **MySQL** 长期存储，数据库连接信息通过环境变量传入（不写入仓库）：
+后端默认使用 **MySQL** 长期存储。数据库连接信息统一配置在 `backend/pom.xml` 的 `<properties>` 中：
+
+```xml
+<properties>
+    <db.url>jdbc:mysql://localhost:3306/calibration?...</db.url>
+    <db.username>root</db.username>
+    <db.password>你的MySQL密码</db.password>
+</properties>
+```
+
+打包时 Maven 资源过滤会把 `application.yml` 中的 `@db.url@`、`@db.username@`、`@db.password@` 替换为上述值，因此直接运行即可：
 
 ```powershell
 # 方式一：使用 MySQL（推荐，数据长期保存）
-$env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "你的MySQL密码"
 cd backend
 mvn spring-boot:run
 ```
 
-> 也可复制 `run-local.ps1.example` 为 `run-local.ps1` 并填入口令后直接运行（该文件已被 .gitignore 排除）。
 > 数据库 `calibration` 会自动创建（utf8mb4），表结构由 JPA 自动建立。
 
 ```powershell
@@ -48,6 +55,8 @@ $env:SPRING_PROFILES_ACTIVE = "h2"
 cd backend
 mvn spring-boot:run
 ```
+
+> ⚠️ 注意：`pom.xml` 会提交到公开仓库，数据库口令会随之公开。若仓库需公开，建议使用单独的只读/测试数据库账号，或把口令改为环境变量方式（`${DB_PASSWORD:}`）。
 
 后端启动后接口地址：`http://localhost:8080/api/**`，H2 控制台：`http://localhost:8080/h2-console`。
 

@@ -5,10 +5,10 @@ spring:
   application:
     name: calibration
   datasource:
-    # 使用 MySQL 长期存储；账号密码通过环境变量 DB_USERNAME / DB_PASSWORD 传入，避免写入仓库
-    url: jdbc:mysql://localhost:3306/calibration?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    # 连接信息在 pom.xml 的 <properties> 中配置，打包时由 Maven 资源过滤写入（@...@ 占位符）
+    url: @db.url@
+    username: @db.username@
+    password: @db.password@
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

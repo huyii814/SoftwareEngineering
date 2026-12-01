@@ -19,6 +19,11 @@
 
     <properties>
         <java.version>17</java.version>
+
+        <!-- 数据库连接信息（打包时通过资源过滤写入 application.yml） -->
+        <db.url>jdbc:mysql://localhost:3306/calibration?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;characterEncoding=utf8&amp;allowPublicKeyRetrieval=true&amp;createDatabaseIfNotExist=true</db.url>
+        <db.username>root</db.username>
+        <db.password>140022</db.password>
     </properties>
 
     <dependencies>

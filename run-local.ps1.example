@@ -1,6 +1,0 @@
-# 本地启动示例：复制为 run-local.ps1 后填入自己的数据库口令
-# （run-local.ps1 已被 .gitignore 排除，不会提交到仓库）
-$env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "你的MySQL密码"
-Set-Location "$PSScriptRoot\backend"
-mvn spring-boot:run
