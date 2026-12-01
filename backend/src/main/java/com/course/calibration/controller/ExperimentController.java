@@ -42,11 +42,13 @@ public class ExperimentController {
             @RequestParam(required = false) Long detectorId,
             @RequestParam(required = false) String item,
             @RequestParam(required = false) String result,
+            @RequestParam(required = false) String manufacturer,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
-        return Result.success(experimentService.page(detectorId, item, result, dateFrom, dateTo, page, size));
+        return Result.success(experimentService.page(detectorId, item, result, manufacturer,
+                dateFrom, dateTo, page, size));
     }
 
     /** 查询检测实验详情 */

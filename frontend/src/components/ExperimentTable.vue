@@ -19,6 +19,9 @@
           <el-option label="不合格" value="不合格" />
         </el-select>
       </el-form-item>
+      <el-form-item label="厂商">
+        <el-input v-model="query.manufacturer" placeholder="制造商" clearable style="width: 130px" />
+      </el-form-item>
       <el-form-item label="日期">
         <el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD"
                         start-placeholder="开始日期" end-placeholder="结束日期" style="width: 240px" />
@@ -139,7 +142,7 @@ const dialogVisible = ref(false)
 const dateRange = ref([])
 const editId = ref(null)
 
-const query = reactive({ detectorId: null, item: '', result: '', page: 1, size: 10 })
+const query = reactive({ detectorId: null, item: '', result: '', manufacturer: '', page: 1, size: 10 })
 const form = reactive(emptyForm())
 
 function emptyForm() {
@@ -156,6 +159,7 @@ async function load() {
       detectorId: query.detectorId || undefined,
       item: query.item || undefined,
       result: query.result || undefined,
+      manufacturer: query.manufacturer || undefined,
       dateFrom: dateRange.value?.[0] || undefined,
       dateTo: dateRange.value?.[1] || undefined,
       page: query.page,
@@ -182,6 +186,7 @@ function reset() {
   query.detectorId = null
   query.item = ''
   query.result = ''
+  query.manufacturer = ''
   dateRange.value = []
   query.page = 1
   load()

@@ -60,21 +60,26 @@ public class ExperimentService {
     /**
      * 分页查询检测实验（支持多条件组合与联表展示）。
      *
-     * @param detectorId  设备编号（可选）
-     * @param item        实验项目（可选）
-     * @param result      判定结果（可选）
-     * @param dateFrom    开始日期（含，可选）
-     * @param dateTo      结束日期（含，可选）
-     * @param page        页码（从 1 开始）
-     * @param size        每页大小
+     * @param detectorId   设备编号（可选）
+     * @param item         实验项目（可选）
+     * @param result       判定结果（可选）
+     * @param manufacturer 制造商（可选，联表 detector 查询）
+     * @param dateFrom     开始日期（含，可选）
+     * @param dateTo       结束日期（含，可选）
+     * @param page         页码（从 1 开始）
+     * @param size         每页大小
      */
     @Transactional(readOnly = true)
-    public PageResult<ExperimentVO> page(Long detectorId, String item, String result,
+    public PageResult<ExperimentVO> page(Long detectorId, String item, String result, String manufacturer,
                                          LocalDate dateFrom, LocalDate dateTo, int page, int size) {
         Specification<Experiment> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (detectorId != null) {
                 predicates.add(cb.equal(root.get("detector").get("id"), detectorId));
+            }
+            if (StringUtils.hasText(manufacturer)) {
+                predicates.add(cb.like(root.get("detector").get("manufacturer"),
+                        "%" + manufacturer.trim() + "%"));
             }
             if (StringUtils.hasText(item)) {
                 predicates.add(cb.equal(root.get("item"), item));
