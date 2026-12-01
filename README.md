@@ -40,7 +40,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=h2
 
 后端启动后接口地址：`http://localhost:8080/api/**`，H2 控制台：`http://localhost:8080/h2-console`。
 
-### 前端
+### 前端（开发模式，热更新）
 
 ```bash
 cd frontend
@@ -49,6 +49,19 @@ npm run dev
 ```
 
 前端启动后访问：`http://localhost:5173`（`/api` 请求已代理到后端 8080）。
+
+### 单端口运行（演示模式）
+
+前端打包产物会输出到后端静态资源目录，打包后只需启动后端，一个端口即可访问完整系统：
+
+```bash
+cd frontend
+npm run build          # 输出到 backend/src/main/resources/static
+cd ../backend
+mvn spring-boot:run    # 启动后访问 http://localhost:8080
+```
+
+> 前端使用 hash 路由（如 `http://localhost:8080/#/statistics`），无需后端配置路由回退。
 
 ## 数据库设计（4 张表）
 

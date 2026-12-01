@@ -10,6 +10,9 @@ node_modules/
 dist/
 *.local
 
+# 前端打包产物（npm run build 输出到后端静态目录，不属于源码）
+backend/src/main/resources/static/
+
 # IDE
 .idea/
 *.iml

@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
   { path: '/', name: 'home', component: () => import('../views/Home.vue'), meta: { title: '首页' } },
@@ -9,7 +9,8 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // hash 模式：无需后端配置路由回退，前端打包后可由 Spring Boot 直接提供
+  history: createWebHashHistory(),
   routes
 })
 
