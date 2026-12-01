@@ -27,9 +27,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 检测实验业务服务。
- */
 @Service
 @RequiredArgsConstructor
 public class ExperimentService {
@@ -41,9 +38,6 @@ public class ExperimentService {
 
     /**
      * 新增检测实验。判定结果留空时，根据实测数据是否落在[数据下限,数据上限]内自动判定。
-     *
-     * @param request 录入参数
-     * @return 新增记录的主键
      */
     @Transactional
     public Long create(ExperimentRequest request) {
@@ -58,16 +52,7 @@ public class ExperimentService {
     }
 
     /**
-     * 分页查询检测实验（支持多条件组合与联表展示）。
-     *
-     * @param detectorId   设备编号（可选）
-     * @param item         实验项目（可选）
-     * @param result       判定结果（可选）
-     * @param manufacturer 制造商（可选，联表 detector 查询）
-     * @param dateFrom     开始日期（含，可选）
-     * @param dateTo       结束日期（含，可选）
-     * @param page         页码（从 1 开始）
-     * @param size         每页大小
+     * 分页查询检测实验（设备、项目、判定、厂商、日期组合筛选，厂商条件联表 detector）。
      */
     @Transactional(readOnly = true)
     public PageResult<ExperimentVO> page(Long detectorId, String item, String result, String manufacturer,
@@ -100,17 +85,11 @@ public class ExperimentService {
         return PageResult.of(experimentRepository.findAll(spec, pageable), this::toVO);
     }
 
-    /**
-     * 查询检测实验详情。
-     */
     @Transactional(readOnly = true)
     public ExperimentVO get(Long id) {
         return toVO(getById(id));
     }
 
-    /**
-     * 修改检测实验。
-     */
     @Transactional
     public void update(Long id, ExperimentRequest request) {
         Experiment experiment = getById(id);
@@ -122,9 +101,6 @@ public class ExperimentService {
         experimentRepository.save(experiment);
     }
 
-    /**
-     * 删除检测实验（同步删除其关联的检测报告）。
-     */
     @Transactional
     public void delete(Long id) {
         getById(id);
@@ -132,9 +108,7 @@ public class ExperimentService {
         experimentRepository.deleteById(id);
     }
 
-    // ------------------------------------------------------------------
     // 内部方法
-    // ------------------------------------------------------------------
 
     private void applyRequest(Experiment experiment, ExperimentRequest request) {
         experiment.setExperimentDate(request.getExperimentDate());

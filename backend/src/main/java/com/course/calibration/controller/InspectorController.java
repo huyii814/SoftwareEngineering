@@ -19,9 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/**
- * 检测员接口。
- */
 @RestController
 @RequestMapping("/api/inspectors")
 @RequiredArgsConstructor
@@ -29,7 +26,6 @@ public class InspectorController {
 
     private final InspectorService inspectorService;
 
-    /** 新增检测员 */
     @PostMapping
     public Result<Long> create(@Valid @RequestBody InspectorRequest request) {
         return Result.success(inspectorService.create(request));
@@ -43,21 +39,18 @@ public class InspectorController {
         return Result.success(inspectorService.page(keyword, page, size));
     }
 
-    /** 修改检测员 */
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @Valid @RequestBody InspectorRequest request) {
         inspectorService.update(id, request);
         return Result.success();
     }
 
-    /** 删除检测员 */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         inspectorService.delete(id);
         return Result.success();
     }
 
-    /** 查询全部检测员 */
     @GetMapping
     public Result<List<Inspector>> list() {
         return Result.success(inspectorService.listAll());

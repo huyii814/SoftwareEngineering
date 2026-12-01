@@ -12,9 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CountPoint {
 
-    /** 标签（日期或月份） */
     private String label;
 
-    /** 数量 */
     private long value;
 }

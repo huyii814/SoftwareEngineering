@@ -12,9 +12,6 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
-/**
- * 被检测设备（互感器二次压降检测仪）实体。
- */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,16 +19,13 @@ import java.time.LocalDate;
 @Table(name = "detector")
 public class Detector {
 
-    /** 产品编号（主键，自增） */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** 产品名称 */
     @Column(name = "product_name", nullable = false, length = 100)
     private String productName;
 
-    /** 产品型号 */
     @Column(name = "product_model", length = 50)
     private String productModel;
 
@@ -39,15 +33,12 @@ public class Detector {
     @Column(name = "manufacturer", nullable = false, length = 100)
     private String manufacturer;
 
-    /** 生产日期 */
     @Column(name = "production_date")
     private LocalDate productionDate;
 
-    /** 送检日期 */
     @Column(name = "send_date")
     private LocalDate sendDate;
 
-    /** 产地 */
     @Column(name = "origin", length = 100)
     private String origin;
 }

@@ -17,9 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.nio.charset.StandardCharsets;
 
-/**
- * 批量导入接口。
- */
 @RestController
 @RequestMapping("/api/import")
 @RequiredArgsConstructor
@@ -29,7 +26,6 @@ public class ImportController {
 
     /**
      * 批量导入。
-     *
      * @param type detector / inspector / experiment
      * @param file CSV 或 Excel 文件
      */

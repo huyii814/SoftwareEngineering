@@ -9,9 +9,6 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * 检测实验录入请求参数。
- */
 @Data
 public class ExperimentRequest {
 

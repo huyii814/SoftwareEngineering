@@ -14,9 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * 检测报告接口。
- */
 @RestController
 @RequestMapping("/api/reports")
 @RequiredArgsConstructor
@@ -24,7 +21,6 @@ public class ReportController {
 
     private final ReportService reportService;
 
-    /** 查询检测报告信息（不存在则自动创建报告记录） */
     @GetMapping("/preview/{experimentId}")
     public Result<ReportVO> preview(@PathVariable Long experimentId) {
         return Result.success(reportService.preview(experimentId));
@@ -32,7 +28,6 @@ public class ReportController {
 
     /**
      * 导出检测报告 PDF。
-     *
      * @param inline true 时浏览器内联预览（可打印），false 时作为附件下载
      */
     @GetMapping("/{experimentId}/pdf")

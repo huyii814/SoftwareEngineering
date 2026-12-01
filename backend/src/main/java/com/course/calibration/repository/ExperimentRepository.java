@@ -9,9 +9,6 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * 检测实验数据访问接口。
- */
 public interface ExperimentRepository extends JpaRepository<Experiment, Long>, JpaSpecificationExecutor<Experiment> {
 
     /** 统计某设备下的实验数量 */
@@ -28,7 +25,6 @@ public interface ExperimentRepository extends JpaRepository<Experiment, Long>, J
 
     /**
      * 按天统计检测数量（按时间段）。
-     *
      * @return 每行：[年, 月, 日, 数量]
      */
     @Query("""
@@ -42,7 +38,6 @@ public interface ExperimentRepository extends JpaRepository<Experiment, Long>, J
 
     /**
      * 按月统计检测工作量（按时间段）。
-     *
      * @return 每行：[年, 月, 数量]
      */
     @Query("""
@@ -56,7 +51,6 @@ public interface ExperimentRepository extends JpaRepository<Experiment, Long>, J
 
     /**
      * 按厂商统计合格率（联表 experiment join detector）。
-     *
      * @return 每行：[厂商, 总数, 合格数]
      */
     @Query("""

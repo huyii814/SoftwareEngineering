@@ -7,20 +7,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * 检测报告视图对象。
- */
 @Data
 public class ReportVO {
 
-    /** 报告编号 */
     private Long reportId;
 
-    /** 报告日期 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime reportDate;
 
-    /** 检测结论 */
     private String conclusion;
 
     // ---- 被检设备信息 ----

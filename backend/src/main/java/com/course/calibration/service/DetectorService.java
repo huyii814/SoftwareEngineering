@@ -19,9 +19,6 @@ import org.springframework.util.StringUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 检测仪表业务服务。
- */
 @Service
 @RequiredArgsConstructor
 public class DetectorService {
@@ -29,12 +26,6 @@ public class DetectorService {
     private final DetectorRepository detectorRepository;
     private final ExperimentRepository experimentRepository;
 
-    /**
-     * 新增检测仪表。
-     *
-     * @param request 录入参数
-     * @return 新增记录的主键
-     */
     @Transactional
     public Long create(DetectorRequest request) {
         Detector detector = new Detector();
@@ -43,12 +34,7 @@ public class DetectorService {
     }
 
     /**
-     * 分页查询检测仪表。
-     *
-     * @param keyword      产品名称/型号关键字（模糊匹配）
-     * @param manufacturer 制造商关键字（模糊匹配）
-     * @param page         页码（从 1 开始）
-     * @param size         每页大小
+     * 分页查询检测仪表（产品名称/型号、制造商模糊匹配）。
      */
     @Transactional(readOnly = true)
     public PageResult<Detector> page(String keyword, String manufacturer, int page, int size) {
@@ -69,9 +55,6 @@ public class DetectorService {
         return PageResult.of(detectorRepository.findAll(spec, pageable));
     }
 
-    /**
-     * 修改检测仪表。
-     */
     @Transactional
     public void update(Long id, DetectorRequest request) {
         Detector detector = getById(id);
@@ -79,9 +62,6 @@ public class DetectorService {
         detectorRepository.save(detector);
     }
 
-    /**
-     * 删除检测仪表。存在检测实验的设备不允许删除，保证数据完整性。
-     */
     @Transactional
     public void delete(Long id) {
         getById(id);

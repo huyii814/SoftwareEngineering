@@ -19,9 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/**
- * 检测仪表接口。
- */
 @RestController
 @RequestMapping("/api/detectors")
 @RequiredArgsConstructor
@@ -29,7 +26,6 @@ public class DetectorController {
 
     private final DetectorService detectorService;
 
-    /** 新增检测仪表 */
     @PostMapping
     public Result<Long> create(@Valid @RequestBody DetectorRequest request) {
         return Result.success(detectorService.create(request));
@@ -44,21 +40,18 @@ public class DetectorController {
         return Result.success(detectorService.page(keyword, manufacturer, page, size));
     }
 
-    /** 修改检测仪表 */
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @Valid @RequestBody DetectorRequest request) {
         detectorService.update(id, request);
         return Result.success();
     }
 
-    /** 删除检测仪表 */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         detectorService.delete(id);
         return Result.success();
     }
 
-    /** 查询全部检测仪表 */
     @GetMapping
     public Result<List<Detector>> list() {
         return Result.success(detectorService.listAll());

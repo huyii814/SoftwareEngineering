@@ -95,7 +95,6 @@ public class DataInitializer implements CommandLineRunner {
         log.info("样例数据初始化完成，共 {} 条实验记录", experiments.size());
     }
 
-    /** 根据判定结果生成检测结论文字 */
     private String conclusionOf(Experiment experiment) {
         boolean pass = Constants.RESULT_PASS.equals(experiment.getResult());
         return pass

@@ -4,8 +4,6 @@ import lombok.Data;
 
 /**
  * 统一响应包装。code=0 表示成功，非 0 表示业务失败。
- *
- * @param <T> 业务数据类型
  */
 @Data
 public class Result<T> {

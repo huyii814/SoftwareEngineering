@@ -56,9 +56,6 @@ public class ReportService {
     private final ExperimentRepository experimentRepository;
     private final ReportRepository reportRepository;
 
-    /**
-     * 查询（不存在则自动创建）检测报告。
-     */
     @Transactional
     public ReportVO preview(Long experimentId) {
         Experiment experiment = getExperiment(experimentId);
@@ -76,9 +73,7 @@ public class ReportService {
         return buildPdf(vo);
     }
 
-    // ------------------------------------------------------------------
     // 报告记录与视图
-    // ------------------------------------------------------------------
 
     private Report createReport(Experiment experiment) {
         Report report = new Report();
@@ -128,9 +123,7 @@ public class ReportService {
                 .orElseThrow(() -> new BusinessException("检测实验不存在：" + experimentId));
     }
 
-    // ------------------------------------------------------------------
     // PDF 生成
-    // ------------------------------------------------------------------
 
     private byte[] buildPdf(ReportVO vo) {
         Document document = new Document(PageSize.A4, 64, 64, 56, 56);

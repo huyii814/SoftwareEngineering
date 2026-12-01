@@ -20,9 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 
-/**
- * 检测实验接口。
- */
 @RestController
 @RequestMapping("/api/experiments")
 @RequiredArgsConstructor
@@ -30,7 +27,6 @@ public class ExperimentController {
 
     private final ExperimentService experimentService;
 
-    /** 新增检测实验 */
     @PostMapping
     public Result<Long> create(@Valid @RequestBody ExperimentRequest request) {
         return Result.success(experimentService.create(request));
@@ -51,20 +47,17 @@ public class ExperimentController {
                 dateFrom, dateTo, page, size));
     }
 
-    /** 查询检测实验详情 */
     @GetMapping("/{id}")
     public Result<ExperimentVO> get(@PathVariable Long id) {
         return Result.success(experimentService.get(id));
     }
 
-    /** 修改检测实验 */
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @Valid @RequestBody ExperimentRequest request) {
         experimentService.update(id, request);
         return Result.success();
     }
 
-    /** 删除检测实验 */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         experimentService.delete(id);

@@ -6,9 +6,6 @@ import lombok.Data;
 
 import java.time.LocalDate;
 
-/**
- * 检测仪表录入请求参数。
- */
 @Data
 public class DetectorRequest {
 

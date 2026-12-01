@@ -65,7 +65,6 @@ public class ImportService {
 
     /**
      * 按类型导入数据。
-     *
      * @param type detector / inspector / experiment
      * @param file 上传的 CSV 或 Excel 文件
      */
@@ -97,9 +96,7 @@ public class ImportService {
         };
     }
 
-    // ------------------------------------------------------------------
     // 各类型导入
-    // ------------------------------------------------------------------
 
     private ImportResultVO importDetectors(List<List<String>> rows) {
         return importRows(rows, cols -> {
@@ -180,9 +177,7 @@ public class ImportService {
         return violations.iterator().next().getMessage();
     }
 
-    // ------------------------------------------------------------------
     // 文件解析
-    // ------------------------------------------------------------------
 
     private List<List<String>> readRows(MultipartFile file) {
         String name = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase();
@@ -288,9 +283,7 @@ public class ImportService {
         return true;
     }
 
-    // ------------------------------------------------------------------
     // 单元格与类型转换
-    // ------------------------------------------------------------------
 
     private String cell(List<String> cols, int index) {
         if (index >= cols.size()) {

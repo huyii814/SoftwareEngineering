@@ -5,9 +5,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-/**
- * 检测员录入请求参数。
- */
 @Data
 public class InspectorRequest {
 

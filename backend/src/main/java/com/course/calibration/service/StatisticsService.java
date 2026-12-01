@@ -116,9 +116,6 @@ public class StatisticsService {
                 : dateTo.plusDays(1).atStartOfDay();
     }
 
-    /**
-     * 计算百分比，保留两位小数。
-     */
     private double rate(long numerator, long denominator) {
         if (denominator == 0) {
             return 0.0;

@@ -6,9 +6,6 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * 检测实验列表视图对象（展平关联对象，供前端表格展示）。
- */
 @Data
 public class ExperimentVO {
 
@@ -16,10 +13,8 @@ public class ExperimentVO {
 
     private Long detectorId;
 
-    /** 设备名称（产品名称 + 型号） */
     private String detectorName;
 
-    /** 制造商 */
     private String manufacturer;
 
     private Long inspectorId;

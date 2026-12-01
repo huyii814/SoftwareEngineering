@@ -25,7 +25,6 @@ import java.time.LocalDateTime;
 @Table(name = "report")
 public class Report {
 
-    /** 报告编号（主键，自增） */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -35,11 +34,9 @@ public class Report {
     @JoinColumn(name = "experiment_id", nullable = false, unique = true)
     private Experiment experiment;
 
-    /** 报告日期 */
     @Column(name = "report_date", nullable = false)
     private LocalDateTime reportDate;
 
-    /** 检测结论 */
     @Column(name = "conclusion", length = 500)
     private String conclusion;
 }

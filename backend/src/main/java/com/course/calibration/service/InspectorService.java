@@ -19,9 +19,6 @@ import org.springframework.util.StringUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 检测员业务服务。
- */
 @Service
 @RequiredArgsConstructor
 public class InspectorService {
@@ -29,12 +26,6 @@ public class InspectorService {
     private final InspectorRepository inspectorRepository;
     private final ExperimentRepository experimentRepository;
 
-    /**
-     * 新增检测员。
-     *
-     * @param request 录入参数
-     * @return 新增记录的主键
-     */
     @Transactional
     public Long create(InspectorRequest request) {
         Inspector inspector = new Inspector();
@@ -43,9 +34,7 @@ public class InspectorService {
     }
 
     /**
-     * 分页查询检测员。
-     *
-     * @param keyword 姓名/部门关键字（模糊匹配）
+     * 分页查询检测员（姓名/部门模糊匹配）。
      */
     @Transactional(readOnly = true)
     public PageResult<Inspector> page(String keyword, int page, int size) {
@@ -63,9 +52,6 @@ public class InspectorService {
         return PageResult.of(inspectorRepository.findAll(spec, pageable));
     }
 
-    /**
-     * 修改检测员。
-     */
     @Transactional
     public void update(Long id, InspectorRequest request) {
         Inspector inspector = getById(id);
@@ -73,9 +59,6 @@ public class InspectorService {
         inspectorRepository.save(inspector);
     }
 
-    /**
-     * 删除检测员。已参与检测实验的检测员不允许删除。
-     */
     @Transactional
     public void delete(Long id) {
         getById(id);
