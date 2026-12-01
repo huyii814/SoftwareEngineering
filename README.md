@@ -29,13 +29,24 @@ frontend/   Vue3 前端（Vite）
 
 ### 后端
 
-```bash
-cd backend
-# 方式一：使用 MySQL（需先启动 MySQL，修改 application.yml 中的账号密码）
-mvn spring-boot:run
+后端默认使用 **MySQL** 长期存储，数据库连接信息通过环境变量传入（不写入仓库）：
 
-# 方式二：使用 H2 内存库（无需 MySQL，快速体验）
-mvn spring-boot:run -Dspring-boot.run.profiles=h2
+```powershell
+# 方式一：使用 MySQL（推荐，数据长期保存）
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "你的MySQL密码"
+cd backend
+mvn spring-boot:run
+```
+
+> 也可复制 `run-local.ps1.example` 为 `run-local.ps1` 并填入口令后直接运行（该文件已被 .gitignore 排除）。
+> 数据库 `calibration` 会自动创建（utf8mb4），表结构由 JPA 自动建立。
+
+```powershell
+# 方式二：使用 H2 内存库（无需 MySQL，快速体验，重启后数据清空）
+$env:SPRING_PROFILES_ACTIVE = "h2"
+cd backend
+mvn spring-boot:run
 ```
 
 后端启动后接口地址：`http://localhost:8080/api/**`，H2 控制台：`http://localhost:8080/h2-console`。

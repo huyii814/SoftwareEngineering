@@ -28,3 +28,6 @@ Thumbs.db
 # 日志
 *.log
 logs/
+
+# 本地启动脚本（含数据库口令，不提交）
+run-local.ps1
