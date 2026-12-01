@@ -29,5 +29,8 @@ Thumbs.db
 *.log
 logs/
 
+# Office 临时锁定文件
+~$*
+
 # 本地启动脚本（含数据库口令，不提交）
 run-local.ps1
