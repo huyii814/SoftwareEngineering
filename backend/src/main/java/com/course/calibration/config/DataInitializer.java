@@ -1,5 +1,6 @@
 package com.course.calibration.config;
 
+import com.course.calibration.common.Constants;
 import com.course.calibration.entity.Detector;
 import com.course.calibration.entity.Experiment;
 import com.course.calibration.entity.Inspector;
@@ -88,10 +89,18 @@ public class DataInitializer implements CommandLineRunner {
             Report report = new Report();
             report.setExperiment(exp);
             report.setReportDate(exp.getExperimentDate().plusHours(2));
-            report.setConclusion(exp.getResult() + "：实测数据在允许范围内");
+            report.setConclusion(conclusionOf(exp));
             reportRepository.save(report);
         }
         log.info("样例数据初始化完成，共 {} 条实验记录", experiments.size());
+    }
+
+    /** 根据判定结果生成检测结论文字 */
+    private String conclusionOf(Experiment experiment) {
+        boolean pass = Constants.RESULT_PASS.equals(experiment.getResult());
+        return pass
+                ? "经检定，该设备实测数据在允许范围内，检定结果：合格。"
+                : "经检定，该设备实测数据超出允许范围，检定结果：不合格。";
     }
 
     private Experiment experiment(Detector detector, Inspector inspector, LocalDateTime date, String item,
