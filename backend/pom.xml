@@ -20,10 +20,10 @@
     <properties>
         <java.version>17</java.version>
 
-        <!-- 数据库连接信息（打包时通过资源过滤写入 application.yml） -->
+        <!-- 数据库连接地址与用户名（打包时通过资源过滤写入 application.yml）；
+             口令不写入仓库，运行时通过环境变量 DB_PASSWORD 传入 -->
         <db.url>jdbc:mysql://localhost:3306/calibration?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;characterEncoding=utf8&amp;allowPublicKeyRetrieval=true&amp;createDatabaseIfNotExist=true</db.url>
         <db.username>root</db.username>
-        <db.password>140022</db.password>
     </properties>
 
     <dependencies>
