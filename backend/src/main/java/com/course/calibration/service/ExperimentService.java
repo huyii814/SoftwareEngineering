@@ -107,6 +107,20 @@ public class ExperimentService {
         experiment.setResult(judgeResult(null, request.getMeasured(),
                 request.getDataLower(), request.getDataUpper()));
         experimentRepository.save(experiment);
+        syncReportConclusion(id, experiment.getResult());
+    }
+
+    /**
+     * 实验判定结果变化后同步更新关联报告的结论。
+     */
+    private void syncReportConclusion(Long experimentId, String result) {
+        reportRepository.findByExperimentId(experimentId).ifPresent(report -> {
+            String expected = Constants.conclusion(result);
+            if (!expected.equals(report.getConclusion())) {
+                report.setConclusion(expected);
+                reportRepository.save(report);
+            }
+        });
     }
 
     /**

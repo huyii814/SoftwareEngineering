@@ -61,7 +61,19 @@ public class ReportService {
         Experiment experiment = getExperiment(experimentId);
         Report report = reportRepository.findByExperimentId(experimentId)
                 .orElseGet(() -> createReport(experiment));
+        refreshConclusion(report, experiment);
         return toVO(report, experiment);
+    }
+
+    /**
+     * 实验数据被修改后，报告结论需要同步刷新，避免展示过期结论。
+     */
+    private void refreshConclusion(Report report, Experiment experiment) {
+        String expected = Constants.conclusion(experiment.getResult());
+        if (!expected.equals(report.getConclusion())) {
+            report.setConclusion(expected);
+            reportRepository.save(report);
+        }
     }
 
     /**
@@ -79,15 +91,8 @@ public class ReportService {
         Report report = new Report();
         report.setExperiment(experiment);
         report.setReportDate(LocalDateTime.now());
-        report.setConclusion(conclusionOf(experiment));
+        report.setConclusion(Constants.conclusion(experiment.getResult()));
         return reportRepository.save(report);
-    }
-
-    private String conclusionOf(Experiment experiment) {
-        boolean pass = Constants.RESULT_PASS.equals(experiment.getResult());
-        return pass
-                ? "经检定，该设备实测数据在允许范围内，检定结果：合格。"
-                : "经检定，该设备实测数据超出允许范围，检定结果：不合格。";
     }
 
     private ReportVO toVO(Report report, Experiment experiment) {

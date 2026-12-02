@@ -89,17 +89,10 @@ public class DataInitializer implements CommandLineRunner {
             Report report = new Report();
             report.setExperiment(exp);
             report.setReportDate(exp.getExperimentDate().plusHours(2));
-            report.setConclusion(conclusionOf(exp));
+            report.setConclusion(Constants.conclusion(exp.getResult()));
             reportRepository.save(report);
         }
         log.info("样例数据初始化完成，共 {} 条实验记录", experiments.size());
-    }
-
-    private String conclusionOf(Experiment experiment) {
-        boolean pass = Constants.RESULT_PASS.equals(experiment.getResult());
-        return pass
-                ? "经检定，该设备实测数据在允许范围内，检定结果：合格。"
-                : "经检定，该设备实测数据超出允许范围，检定结果：不合格。";
     }
 
     private Experiment experiment(Detector detector, Inspector inspector, LocalDateTime date, String item,
