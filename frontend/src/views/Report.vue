@@ -17,7 +17,7 @@
       </el-form>
     </el-card>
 
-    <el-card v-if="report" style="margin-top: 16px">
+    <el-card v-if="report" class="print-area" style="margin-top: 16px">
       <template #header>
         <div class="report-header">
           <span>检测报告预览</span>
@@ -75,7 +75,7 @@
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { pageExperiments } from '../api/experiment'
-import { downloadReportPdf, getReportPreview, previewReportPdf } from '../api/report'
+import { getReportPreview, reportPdfUrl } from '../api/report'
 
 const experiments = ref([])
 const experimentId = ref(null)
@@ -98,12 +98,27 @@ async function loadPreview() {
   report.value = await getReportPreview(experimentId.value)
 }
 
+// 下载：用页面内 <a download> 触发，避免被浏览器拦截新标签
 function download() {
-  downloadReportPdf(experimentId.value)
+  if (!experimentId.value) {
+    ElMessage.warning('请先选择检测实验')
+    return
+  }
+  const link = document.createElement('a')
+  link.href = reportPdfUrl(experimentId.value)
+  link.download = `report-${experimentId.value}.pdf`
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
 }
 
+// 打印预览：直接调起浏览器打印面板，只打印报告区域（样式见文件底部 @media print）
 function printPreview() {
-  previewReportPdf(experimentId.value)
+  if (!report.value) {
+    ElMessage.warning('请先生成报告')
+    return
+  }
+  window.print()
 }
 
 onMounted(loadExperiments)
@@ -116,4 +131,28 @@ onMounted(loadExperiments)
 h3 { font-size: 14px; margin: 18px 0 8px; color: #303133; }
 .conclusion { line-height: 1.9; text-indent: 2em; color: #303133; }
 .sign { margin-top: 36px; color: #303133; }
+</style>
+
+<style>
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0 !important;
+    border: none;
+    box-shadow: none;
+  }
+  .print-area > .el-card__header {
+    display: none;
+  }
+}
 </style>
