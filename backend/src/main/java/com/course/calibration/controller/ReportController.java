@@ -28,19 +28,21 @@ public class ReportController {
 
     /**
      * 导出检测报告 PDF。
-     * @param inline true 时浏览器内联预览（可打印），false 时作为附件下载
+     * <p>不设置 Content-Disposition: attachment，否则浏览器会把 fetch 的响应体拦成下载，
+     * 前端拿到的内容为空；文件名由前端通过 Blob 下载时指定。</p>
+     *
+     * @param inline true 时返回 inline 头，便于浏览器直接内联展示
      */
     @GetMapping("/{experimentId}/pdf")
     public ResponseEntity<byte[]> pdf(@PathVariable Long experimentId,
                                       @RequestParam(defaultValue = "false") boolean inline) {
         byte[] content = reportService.generatePdf(experimentId);
-        String filename = "report-" + experimentId + ".pdf";
-        ContentDisposition disposition = inline
-                ? ContentDisposition.inline().filename(filename).build()
-                : ContentDisposition.attachment().filename(filename).build();
         HttpHeaders headers = new HttpHeaders();
-        headers.setContentDisposition(disposition);
         headers.setContentType(MediaType.APPLICATION_PDF);
+        if (inline) {
+            headers.setContentDisposition(ContentDisposition.inline()
+                    .filename("report-" + experimentId + ".pdf").build());
+        }
         return ResponseEntity.ok().headers(headers).body(content);
     }
 }

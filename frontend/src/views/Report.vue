@@ -25,7 +25,7 @@
             <el-tag :type="report.result === '合格' ? 'success' : 'danger'" style="margin-right: 12px">
               {{ report.result }}
             </el-tag>
-            <el-button type="success" @click="download">导出 PDF</el-button>
+            <el-button type="success" :loading="downloading" @click="download">导出 PDF</el-button>
             <el-button @click="printPreview">打印预览</el-button>
           </div>
         </div>
@@ -80,6 +80,7 @@ import { getReportPreview, reportPdfUrl } from '../api/report'
 const experiments = ref([])
 const experimentId = ref(null)
 const report = ref(null)
+const downloading = ref(false)
 
 async function loadExperiments() {
   const res = await pageExperiments({ page: 1, size: 100 })
@@ -98,18 +99,35 @@ async function loadPreview() {
   report.value = await getReportPreview(experimentId.value)
 }
 
-// 下载：用页面内 <a download> 触发，避免被浏览器拦截新标签
-function download() {
+// 下载：先把 PDF 取成 Blob，再触发本地下载，避免浏览器中断直链下载
+async function download() {
   if (!experimentId.value) {
     ElMessage.warning('请先选择检测实验')
     return
   }
-  const link = document.createElement('a')
-  link.href = reportPdfUrl(experimentId.value)
-  link.download = `report-${experimentId.value}.pdf`
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
+  downloading.value = true
+  try {
+    const response = await fetch(reportPdfUrl(experimentId.value))
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status)
+    }
+    const blob = await response.blob()
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `report-${experimentId.value}.pdf`
+    document.body.appendChild(link)
+    link.click()
+    setTimeout(() => {
+      URL.revokeObjectURL(url)
+      link.remove()
+    }, 1000)
+    ElMessage.success('报告已下载')
+  } catch (e) {
+    ElMessage.error('导出失败：' + (e.message || '未知错误'))
+  } finally {
+    downloading.value = false
+  }
 }
 
 // 打印预览：直接调起浏览器打印面板，只打印报告区域（样式见文件底部 @media print）
