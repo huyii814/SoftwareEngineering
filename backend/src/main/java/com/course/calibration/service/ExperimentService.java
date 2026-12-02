@@ -90,6 +90,9 @@ public class ExperimentService {
         return toVO(getById(id));
     }
 
+    /**
+     * 修改检测实验。编辑时判定结果始终按实测数据与允许范围重新计算，避免沿用旧的判定值。
+     */
     @Transactional
     public void update(Long id, ExperimentRequest request) {
         Experiment experiment = getById(id);
@@ -98,6 +101,8 @@ public class ExperimentService {
         experiment.setDetector(detector);
         experiment.setInspector(inspector);
         applyRequest(experiment, request);
+        experiment.setResult(judgeResult(null, request.getMeasured(),
+                request.getDataLower(), request.getDataUpper()));
         experimentRepository.save(experiment);
     }
 

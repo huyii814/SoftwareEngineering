@@ -111,7 +111,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="判定结果">
-              <el-input v-model="form.result" placeholder="留空自动判定" />
+              <el-input :model-value="autoResult" disabled placeholder="根据实测数据与允许范围自动判定" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -125,7 +125,7 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { pageExperiments, updateExperiment, deleteExperiment } from '../api/experiment'
 import { listDetectors } from '../api/detector'
@@ -151,6 +151,24 @@ function emptyForm() {
     gear: '', percent: '', dataLower: '', dataUpper: '', measured: '', result: ''
   }
 }
+
+function filled(value) {
+  return value !== null && value !== undefined && String(value).trim() !== ''
+}
+
+// 判定结果由实测数据与允许范围决定，编辑时实时预览
+const autoResult = computed(() => {
+  if (!filled(form.measured) || !filled(form.dataLower) || !filled(form.dataUpper)) {
+    return ''
+  }
+  const measured = Number(form.measured)
+  const lower = Number(form.dataLower)
+  const upper = Number(form.dataUpper)
+  if (Number.isNaN(measured) || Number.isNaN(lower) || Number.isNaN(upper)) {
+    return ''
+  }
+  return measured >= lower && measured <= upper ? '合格' : '不合格'
+})
 
 async function load() {
   loading.value = true
