@@ -113,6 +113,8 @@ mvn spring-boot:run    # 访问 http://localhost:8080
 | GET | `/api/reports/preview/{experimentId}` | 报告信息（不存在时自动创建） |
 | GET | `/api/reports/{experimentId}/pdf` | 导出报告 PDF（默认返回文件流，前端经 Blob 下载；inline=true 时内联预览） |
 
+> 分页接口的 `size` 取值范围为 1~100，超出按边界值处理。
+
 ## 数据库设计
 
 - `detector` 检测仪表：id(PK)、product_name、product_model、manufacturer、production_date、send_date、origin

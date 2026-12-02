@@ -9,6 +9,9 @@ public final class Constants {
 
     public static final String RESULT_FAIL = "不合格";
 
+    /** 分页每页最大条数，防止一次拉取过多数据 */
+    public static final int MAX_PAGE_SIZE = 100;
+
     /**
      * 根据判定结果生成检测结论文字。
      */

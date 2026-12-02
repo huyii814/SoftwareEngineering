@@ -83,7 +83,7 @@ public class ExperimentService {
             }
             return cb.and(predicates.toArray(new Predicate[0]));
         };
-        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), size,
+        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), Math.min(Math.max(size, 1), Constants.MAX_PAGE_SIZE),
                 Sort.by(Sort.Direction.ASC, "id"));
         return PageResult.of(experimentRepository.findAll(spec, pageable), this::toVO);
     }

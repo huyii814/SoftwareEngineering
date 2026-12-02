@@ -1,6 +1,7 @@
 package com.course.calibration.service;
 
 import com.course.calibration.common.AutoIncrementReset;
+import com.course.calibration.common.Constants;
 import com.course.calibration.dto.DetectorRequest;
 import com.course.calibration.dto.PageResult;
 import com.course.calibration.entity.Detector;
@@ -53,7 +54,7 @@ public class DetectorService {
             }
             return cb.and(predicates.toArray(new Predicate[0]));
         };
-        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), size,
+        Pageable pageable = PageRequest.of(Math.max(page - 1, 0), Math.min(Math.max(size, 1), Constants.MAX_PAGE_SIZE),
                 Sort.by(Sort.Direction.ASC, "id"));
         return PageResult.of(detectorRepository.findAll(spec, pageable));
     }
