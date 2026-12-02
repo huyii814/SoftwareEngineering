@@ -135,7 +135,10 @@ mvn spring-boot:run    # 访问 http://localhost:8080
 - `docs/项目测试方案.docx`：测试方案排版文档，可直接打印填写"实际结果"
 - `docs/项目测试方案.md`：同上内容源文件（测试环境、数据集说明、测试用例、SQL 一致性核对语句）
 - `docs/test-data.sql`：测试数据集（10 台检测仪表、3 名检测员、90 条检测实验及对应报告），导入后共 13 台设备 / 5 名检测员 / 98 条实验
-- `docs/test-csv/`：批量导入测试文件（检测实验 / 检测仪表 / 检测员，各含 1 行错误数据用于验证逐行报错；另有 `*-gbk.csv` 两个 GBK 编码文件，用于验证编码回退）
+- `docs/test-csv/`：批量导入测试文件
+  - `experiment-import.csv` / `detector-import.csv` / `inspector-import.csv`：各含 1 行错误数据，验证逐行报错
+  - `*-gbk.csv`：GBK 编码文件，验证编码回退
+  - `empty-import.csv`：0 字节文件，验证空文件提示
 
 导入方式：
 
