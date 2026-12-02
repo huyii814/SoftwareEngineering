@@ -1,5 +1,6 @@
 package com.course.calibration.service;
 
+import com.course.calibration.common.AutoIncrementReset;
 import com.course.calibration.dto.InspectorRequest;
 import com.course.calibration.dto.PageResult;
 import com.course.calibration.entity.Inspector;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -25,6 +27,7 @@ public class InspectorService {
 
     private final InspectorRepository inspectorRepository;
     private final ExperimentRepository experimentRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     @Transactional
     public Long create(InspectorRequest request) {
@@ -66,6 +69,7 @@ public class InspectorService {
             throw new BusinessException("该检测员已参与检测实验，无法删除");
         }
         inspectorRepository.deleteById(id);
+        AutoIncrementReset.resetAfterCommit(jdbcTemplate, "inspector");
     }
 
     /**

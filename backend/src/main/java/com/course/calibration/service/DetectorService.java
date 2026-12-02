@@ -1,5 +1,6 @@
 package com.course.calibration.service;
 
+import com.course.calibration.common.AutoIncrementReset;
 import com.course.calibration.dto.DetectorRequest;
 import com.course.calibration.dto.PageResult;
 import com.course.calibration.entity.Detector;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -25,6 +27,7 @@ public class DetectorService {
 
     private final DetectorRepository detectorRepository;
     private final ExperimentRepository experimentRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     @Transactional
     public Long create(DetectorRequest request) {
@@ -69,6 +72,7 @@ public class DetectorService {
             throw new BusinessException("该设备下已存在检测实验记录，无法删除");
         }
         detectorRepository.deleteById(id);
+        AutoIncrementReset.resetAfterCommit(jdbcTemplate, "detector");
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.course.calibration.service;
 
+import com.course.calibration.common.AutoIncrementReset;
 import com.course.calibration.common.Constants;
 import com.course.calibration.dto.ExperimentRequest;
 import com.course.calibration.dto.ExperimentVO;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -35,6 +37,7 @@ public class ExperimentService {
     private final DetectorRepository detectorRepository;
     private final InspectorRepository inspectorRepository;
     private final ReportRepository reportRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     /**
      * 新增检测实验。判定结果留空时，根据实测数据是否落在[数据下限,数据上限]内自动判定。
@@ -106,11 +109,15 @@ public class ExperimentService {
         experimentRepository.save(experiment);
     }
 
+    /**
+     * 删除检测实验及其关联报告；删除后回收自增编号，保证编号连续。
+     */
     @Transactional
     public void delete(Long id) {
         getById(id);
         reportRepository.deleteByExperimentId(id);
         experimentRepository.deleteById(id);
+        AutoIncrementReset.resetAfterCommit(jdbcTemplate, "experiment");
     }
 
     // 内部方法
