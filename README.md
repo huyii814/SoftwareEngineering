@@ -139,6 +139,7 @@ mvn spring-boot:run    # 访问 http://localhost:8080
   - `experiment-import.csv` / `detector-import.csv` / `inspector-import.csv`：各含 1 行错误数据，验证逐行报错
   - `*-gbk.csv`：GBK 编码文件，验证编码回退
   - `empty-import.csv`：0 字节文件，验证空文件提示
+  - `no-header-import.csv`：首行为数据，验证表头校验提示
 
 导入方式：
 
