@@ -51,7 +51,7 @@ public class DetectorService {
             return cb.and(predicates.toArray(new Predicate[0]));
         };
         Pageable pageable = PageRequest.of(Math.max(page - 1, 0), size,
-                Sort.by(Sort.Direction.DESC, "id"));
+                Sort.by(Sort.Direction.ASC, "id"));
         return PageResult.of(detectorRepository.findAll(spec, pageable));
     }
 

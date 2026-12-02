@@ -59,7 +59,7 @@
 
     <el-pagination class="pager" background layout="total, sizes, prev, pager, next"
                    :total="total" :current-page="query.page" :page-size="query.size"
-                   :page-sizes="[10, 20, 50]"
+                   :page-sizes="[15, 30, 50]"
                    @current-change="onPageChange" @size-change="onSizeChange" />
 
     <!-- 编辑对话框 -->
@@ -142,7 +142,7 @@ const dialogVisible = ref(false)
 const dateRange = ref([])
 const editId = ref(null)
 
-const query = reactive({ detectorId: null, item: '', result: '', manufacturer: '', page: 1, size: 10 })
+const query = reactive({ detectorId: null, item: '', result: '', manufacturer: '', page: 1, size: 15 })
 const form = reactive(emptyForm())
 
 function emptyForm() {

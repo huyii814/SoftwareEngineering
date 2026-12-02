@@ -32,7 +32,7 @@ public class ExperimentController {
         return Result.success(experimentService.create(request));
     }
 
-    /** 分页查询检测实验 */
+    /** 鍒嗛〉鏌ヨ妫€娴嬪疄楠?*/
     @GetMapping("/page")
     public Result<PageResult<ExperimentVO>> page(
             @RequestParam(required = false) Long detectorId,
@@ -42,7 +42,7 @@ public class ExperimentController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo,
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @RequestParam(defaultValue = "15") int size) {
         return Result.success(experimentService.page(detectorId, item, result, manufacturer,
                 dateFrom, dateTo, page, size));
     }
@@ -64,3 +64,4 @@ public class ExperimentController {
         return Result.success();
     }
 }
+

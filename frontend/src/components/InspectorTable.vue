@@ -26,7 +26,7 @@
 
     <el-pagination class="pager" background layout="total, sizes, prev, pager, next"
                    :total="total" :current-page="query.page" :page-size="query.size"
-                   :page-sizes="[10, 20, 50]"
+                   :page-sizes="[15, 30, 50]"
                    @current-change="onPageChange" @size-change="onSizeChange" />
 
     <el-dialog v-model="dialogVisible" :title="editId ? '编辑检测员' : '新增检测员'" width="480px">
@@ -61,7 +61,7 @@ const saving = ref(false)
 const dialogVisible = ref(false)
 const editId = ref(null)
 
-const query = reactive({ keyword: '', page: 1, size: 10 })
+const query = reactive({ keyword: '', page: 1, size: 15 })
 const form = reactive({ name: '', department: '', phone: '' })
 
 async function load() {

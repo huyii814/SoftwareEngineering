@@ -31,11 +31,11 @@ public class InspectorController {
         return Result.success(inspectorService.create(request));
     }
 
-    /** 分页查询检测员 */
+    /** 鍒嗛〉鏌ヨ妫€娴嬪憳 */
     @GetMapping("/page")
     public Result<PageResult<Inspector>> page(@RequestParam(required = false) String keyword,
                                               @RequestParam(defaultValue = "1") int page,
-                                              @RequestParam(defaultValue = "10") int size) {
+                                              @RequestParam(defaultValue = "15") int size) {
         return Result.success(inspectorService.page(keyword, page, size));
     }
 
@@ -56,3 +56,4 @@ public class InspectorController {
         return Result.success(inspectorService.listAll());
     }
 }
+

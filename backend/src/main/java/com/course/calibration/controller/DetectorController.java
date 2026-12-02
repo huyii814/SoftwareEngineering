@@ -31,12 +31,12 @@ public class DetectorController {
         return Result.success(detectorService.create(request));
     }
 
-    /** 分页查询检测仪表 */
+    /** 鍒嗛〉鏌ヨ妫€娴嬩华琛?*/
     @GetMapping("/page")
     public Result<PageResult<Detector>> page(@RequestParam(required = false) String keyword,
                                              @RequestParam(required = false) String manufacturer,
                                              @RequestParam(defaultValue = "1") int page,
-                                             @RequestParam(defaultValue = "10") int size) {
+                                             @RequestParam(defaultValue = "15") int size) {
         return Result.success(detectorService.page(keyword, manufacturer, page, size));
     }
 
@@ -57,3 +57,4 @@ public class DetectorController {
         return Result.success(detectorService.listAll());
     }
 }
+
