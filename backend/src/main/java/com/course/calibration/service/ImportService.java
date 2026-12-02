@@ -37,6 +37,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -53,10 +54,18 @@ import com.opencsv.CSVReaderBuilder;
 public class ImportService {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    private static final DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private static final DateTimeFormatter DATETIME_SECOND_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final List<DateTimeFormatter> DATETIME_FORMATS = List.of(
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"),
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
     private static final String SUFFIX_CSV = ".csv";
     private static final String SUFFIX_XLSX = ".xlsx";
+
+    private static final Map<String, List<String>> EXPECTED_HEADERS = Map.of(
+            "detector", List.of("产品名称", "产品型号", "制造商", "生产日期", "送检日期", "产地"),
+            "inspector", List.of("姓名", "所属部门", "联系电话"),
+            "experiment", List.of("设备编号", "检测员编号", "实验日期", "实验项目", "档位",
+                    "百分比", "数据下限", "数据上限", "实测数据", "判定结果"));
 
     private final DetectorService detectorService;
     private final InspectorService inspectorService;
@@ -72,7 +81,16 @@ public class ImportService {
         if (file == null || file.isEmpty()) {
             throw new BusinessException("请选择要导入的文件");
         }
-        List<List<String>> rows = readRows(file);
+        List<List<String>> all = readRows(file);
+        if (all.isEmpty()) {
+            throw new BusinessException("文件中没有数据");
+        }
+        List<String> expected = EXPECTED_HEADERS.get(type);
+        if (expected == null) {
+            throw new BusinessException("不支持的导入类型：" + type);
+        }
+        checkHeader(type, all.get(0), expected);
+        List<List<String>> rows = all.subList(1, all.size());
         return switch (type) {
             case "detector" -> importDetectors(rows);
             case "inspector" -> importInspectors(rows);
@@ -179,6 +197,28 @@ public class ImportService {
 
     // 文件解析
 
+    /**
+     * 校验表头与导入类型是否匹配，避免把某一类型的文件上传到另一类型的导入位置。
+     */
+    private void checkHeader(String type, List<String> header, List<String> expected) {
+        List<String> actual = header.stream().map(String::trim).toList();
+        boolean matched = actual.size() >= expected.size()
+                && actual.subList(0, expected.size()).equals(expected);
+        if (!matched) {
+            throw new BusinessException("文件表头与" + typeName(type) + "导入不符，应为："
+                    + String.join(",", expected));
+        }
+    }
+
+    private String typeName(String type) {
+        return switch (type) {
+            case "detector" -> "检测仪表";
+            case "inspector" -> "检测员";
+            case "experiment" -> "检测实验";
+            default -> type;
+        };
+    }
+
     private List<List<String>> readRows(MultipartFile file) {
         String name = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase();
         try {
@@ -202,7 +242,7 @@ public class ImportService {
         List<List<String>> rows = new ArrayList<>();
         try (Reader reader = new InputStreamReader(new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8)),
                 StandardCharsets.UTF_8);
-             CSVReader csvReader = new CSVReaderBuilder(reader).withSkipLines(1).build()) {
+             CSVReader csvReader = new CSVReaderBuilder(reader).build()) {
             String[] line;
             while ((line = csvReader.readNext()) != null) {
                 if (isBlankLine(line)) {
@@ -223,7 +263,7 @@ public class ImportService {
         try (Workbook workbook = WorkbookFactory.create(new ByteArrayInputStream(bytes))) {
             Sheet sheet = workbook.getSheetAt(0);
             DataFormatter formatter = new DataFormatter();
-            for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+            for (int i = 0; i <= sheet.getLastRowNum(); i++) {
                 Row row = sheet.getRow(i);
                 if (row == null) {
                     continue;
@@ -320,9 +360,9 @@ public class ImportService {
             return null;
         }
         try {
-            return LocalDate.parse(value.trim(), DATE_FORMAT);
+            return LocalDate.parse(normalizeDate(value));
         } catch (Exception e) {
-            throw new BusinessException("日期格式不正确（应为 yyyy-MM-dd）：" + value);
+            throw new BusinessException("日期格式不正确（应为 yyyy-MM-dd 或 yyyy/M/d）：" + value);
         }
     }
 
@@ -330,17 +370,47 @@ public class ImportService {
         if (!StringUtils.hasText(value)) {
             throw new BusinessException("实验日期不能为空");
         }
-        String text = value.trim();
-        for (DateTimeFormatter formatter : List.of(DATETIME_SECOND_FORMAT, DATETIME_FORMAT, DATE_FORMAT)) {
+        String text = normalizeDate(value);
+        for (DateTimeFormatter formatter : DATETIME_FORMATS) {
             try {
-                if (formatter == DATE_FORMAT) {
-                    return LocalDate.parse(text, DATE_FORMAT).atStartOfDay();
-                }
                 return LocalDateTime.parse(text, formatter);
             } catch (Exception ignored) {
                 // 尝试下一种格式
             }
         }
-        throw new BusinessException("实验日期格式不正确（应为 yyyy-MM-dd HH:mm）：" + value);
+        try {
+            return LocalDate.parse(text).atStartOfDay();
+        } catch (Exception ignored) {
+            // 不是纯日期
+        }
+        throw new BusinessException("实验日期格式不正确（应为 yyyy-MM-dd HH:mm 或 yyyy/M/d H:mm）：" + value);
+    }
+
+    /**
+     * 兼容 Excel 保存的日期格式：把 yyyy/M/d、yyyy-M-d 统一为 yyyy-MM-dd，个位月日补零。
+     */
+    private String normalizeDate(String value) {
+        String text = value.trim().replace('/', '-').replace('　', ' ').trim();
+        String[] parts = text.split(" ");
+        String[] dateParts = parts[0].split("-");
+        if (dateParts.length != 3) {
+            return text;
+        }
+        StringBuilder builder = new StringBuilder();
+        builder.append(dateParts[0]).append('-');
+        builder.append(String.format("%02d", Integer.parseInt(dateParts[1]))).append('-');
+        builder.append(String.format("%02d", Integer.parseInt(dateParts[2])));
+        if (parts.length > 1) {
+            String time = parts[1];
+            String[] timeParts = time.split(":");
+            if (timeParts.length >= 2) {
+                builder.append(' ').append(String.format("%02d", Integer.parseInt(timeParts[0])))
+                        .append(':').append(String.format("%02d", Integer.parseInt(timeParts[1])));
+                if (timeParts.length >= 3) {
+                    builder.append(':').append(String.format("%02d", Integer.parseInt(timeParts[2])));
+                }
+            }
+        }
+        return builder.toString();
     }
 }
